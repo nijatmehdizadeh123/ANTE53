@@ -22,7 +22,7 @@ nav.main{display:flex;flex-wrap:wrap;gap:0 4px}nav.main a{color:var(--ink);text-
 .hero .t{padding-block:68px;max-width:860px}.hero p{font-size:19px;margin:20px 0 26px}
 section{padding-top:64px}main{padding-bottom:76px}section h2{margin-bottom:10px}.lead{color:var(--soft);font-size:18px;margin-bottom:26px}
 .ops{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
-.op{grid-column:span 2;border:2px solid var(--deep);display:flex;flex-direction:column}.op:nth-child(-n+2){grid-column:span 3}
+.op{grid-column:span 2;border:2px solid var(--deep);display:flex;flex-direction:column}
 .plate{display:flex;align-items:center;justify-content:center;height:118px;padding:18px 24px;border-bottom:2px solid var(--deep)}.plate img{display:block;max-width:100%;max-height:78px;width:auto;height:auto;object-fit:contain}.plate img.sm{max-height:52px;max-width:210px}
 .op .in{padding:22px;display:flex;flex-direction:column;flex:1}.op h3{margin-bottom:2px;font-size:24px}.op h3 a{color:inherit;text-decoration:none}.op h3 a:hover{text-decoration:underline}.op .co{color:var(--soft);font-size:15px;margin-bottom:12px}
 .lic{font-weight:600;margin-bottom:12px}.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}.chips li{margin:0;background:var(--sky);padding:3px 10px;font-size:15px}
@@ -44,7 +44,10 @@ footer{background:var(--deep);color:#dbe4ff;padding-block:44px;font-size:15.5px}
 .off{display:grid;grid-template-columns:1.1fr repeat(4,1fr);gap:12px;margin-bottom:12px}.off>*{background:#fff;color:var(--ink);padding:16px;text-decoration:none}.off a{display:flex;flex-direction:column}.off a:hover{background:var(--sun);color:#000}.off strong{font:800 18px/1.2 Bitter,serif}.off span{font-size:14.5px;line-height:1.35;margin-top:4px}.off em{font-style:normal;text-decoration:underline;font-size:14px;margin-top:auto;padding-top:8px;color:var(--blue);overflow-wrap:anywhere}.off div{display:flex;gap:12px;align-items:center;font-weight:600;line-height:1.3}.off .b18{width:64px;height:64px;border-width:6px;font-size:20px}
 footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px;margin-top:32px}footer h2{font-size:17px;color:#fff;margin-bottom:8px}footer ul{list-style:none;padding:0}footer li{margin:0}footer li a{display:inline-block;padding:5px 0}footer .logo{color:#fff;margin-bottom:8px}footer .note{color:#b9c7f2}
 [hidden]{display:none!important}
-@media(max-width:1000px){.op,.op:nth-child(-n+2){grid-column:span 3}.off{grid-template-columns:1fr 1fr}.off div{grid-column:1/-1}}
+@media(max-width:1000px){.op{grid-column:span 6}.off{grid-template-columns:1fr 1fr}.off div{grid-column:1/-1}}
 @media(max-width:860px){.hero .t{padding-block:40px}.page,.band .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.js .menu.btn{display:inline-flex;min-height:44px;padding:6px 16px}.js nav.main{display:none;flex-basis:100%;flex-direction:column}.js nav.main.open{display:flex}footer .cols{grid-template-columns:1fr 1fr}footer .cols>:first-child{grid-column:1/-1}}
 @media(max-width:640px){body{font-size:16px}.ops{display:block}.op{margin-bottom:20px}.gd{grid-template-columns:1fr}.warn{font-size:14px}.facts{grid-template-columns:1fr}.facts dt{border:0;padding-bottom:0}.facts dd{padding-top:0}.mx{table-layout:fixed}.mx th,.mx td{padding:12px 2px}.mx thead th{font-size:13px;hyphens:auto;overflow-wrap:anywhere}.mx th:first-child{width:27%}.mx tbody th{font-size:15px}.off{grid-template-columns:1fr}.gate .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lf{margin-bottom:26px}.lf h2{font-size:19px}.lf li{margin-bottom:8px;line-height:1.5}footer .lf .note{max-width:none}
+section ol{margin-top:10px}
+@media(max-width:860px){.stack thead{position:absolute;left:-9999px}.stack,.stack tbody,.stack tr,.stack td{display:block}.stack tr{border:2px solid var(--deep);padding:12px 16px;margin-bottom:14px}.stack td{border:0;padding:5px 0;display:grid;grid-template-columns:130px 1fr;gap:10px}.stack td::before{content:attr(data-l);color:var(--soft);grid-row:1/4}.stack td>*{grid-column:2}.stack td br{display:none}}

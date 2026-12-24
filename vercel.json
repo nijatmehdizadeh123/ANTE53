@@ -28,5 +28,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/bwin",
+      "destination": "/operadores",
+      "permanent": false
+    },
+    {
+      "source": "/goldenpark",
+      "destination": "/operadores",
+      "permanent": false
+    }
   ]
 }
