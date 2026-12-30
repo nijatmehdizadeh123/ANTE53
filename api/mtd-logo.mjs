@@ -1,4 +1,3 @@
-/** MTD stores brand logos on Vercel Blob storage, or serves them from its own API (NEXT_PUBLIC_API_URL). */
 const BLOB_HOST_SUFFIX = ".public.blob.vercel-storage.com";
 
 function mtdApiHost() {
@@ -11,7 +10,6 @@ function mtdApiHost() {
   }
 }
 
-/** Only https logos from MTD's own hosts are fetched by /api/mtd-logo. */
 function isAllowedLogoUrl(value) {
   let url;
   try {
@@ -23,14 +21,6 @@ function isAllowedLogoUrl(value) {
   return url.hostname.endsWith(BLOB_HOST_SUFFIX) || url.hostname === mtdApiHost();
 }
 
-
-/**
- * Port of ante36 src/app/api/mtd-logo/route.ts.
- * Serves an MTD brand logo from this site's own origin, so the gclid page's logos load under the CSP's
- * `img-src 'self'` with no third-party host in the policy.
- * Only logos from MTD's storage hosts are fetched (see isAllowedLogoUrl), redirects are refused, and only images
- * up to 2 MB are passed on.
- */
 const MAX_BYTES = 2 * 1024 * 1024;
 
 export async function GET(request) {
@@ -61,7 +51,6 @@ export async function GET(request) {
       "Content-Type": contentType,
       "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
       "X-Content-Type-Options": "nosniff",
-      // An SVG logo opened on its own must not run scripts on this origin.
       "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
     },
   });

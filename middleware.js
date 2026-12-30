@@ -1,19 +1,5 @@
-// Self-contained on purpose (no imports): Vercel Routing Middleware for this static site.
-
-/**
- * The gclid page, a port of ante27 src/app/page.tsx and src/components/GclidModal.tsx.
- *
- * Any page visited with a ?gclid longer than 15 characters shows the gclid page in place, so the address bar keeps
- * the visitor's own URL (e.g. /?gclid=EAIaIQobChMI...). Only when MTD (NEXT_PUBLIC_API_URL, ACCOUNT_ID) returns at
- * least one brand; otherwise, or on any failure, the visitor gets the normal page.
- *
- * MTD admin for this site: https://mtd.antetechnologies.com/accounts/1404?tab=landing-pages
- */
-
-/** As in ante27: the gclid must be longer than this. */
 const MIN_GCLID_LENGTH = 15;
 
-/** The same headers vercel.json sets on the site's pages, plus no caching: the brands come live from MTD. */
 const HEADERS = {
   "Content-Type": "text/html; charset=utf-8",
   "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate",
@@ -26,12 +12,8 @@ const HEADERS = {
   "X-Robots-Tag": "noindex, nofollow",
 };
 
-/** Lets the request go on to the static page (what next() from @vercel/functions does). */
 const next = () => new Response(null, { headers: { "x-middleware-next": "1" } });
 
-// ---- MTD logos (same rules as api/mtd-logo.mjs) ----
-
-/** MTD stores brand logos on Vercel Blob storage, or serves them from its own API (NEXT_PUBLIC_API_URL). */
 const BLOB_HOST_SUFFIX = ".public.blob.vercel-storage.com";
 const PLACEHOLDER = "/gclid-assets/placeholder.svg";
 
@@ -45,7 +27,6 @@ function mtdApiHost() {
   }
 }
 
-/** Absolute URL of a logo as MTD gives it: a full URL, or a file name under the API's /files/brands/. */
 function mtdLogoSource(logo) {
   if (!logo) return null;
   if (logo.startsWith("https://") || logo.startsWith("http://")) return logo;
@@ -54,7 +35,6 @@ function mtdLogoSource(logo) {
   return `${apiUrl}/files/brands/${encodeURIComponent(logo)}`;
 }
 
-/** Only https logos from MTD's own hosts are fetched by /api/mtd-logo. */
 function isAllowedLogoUrl(value) {
   let url;
   try {
@@ -66,19 +46,15 @@ function isAllowedLogoUrl(value) {
   return url.hostname.endsWith(BLOB_HOST_SUFFIX) || url.hostname === mtdApiHost();
 }
 
-/** Same-origin address of an MTD logo (so the CSP's img-src 'self' covers it), or the placeholder, as in ante27. */
 function mtdLogoUrl(logo) {
   const source = mtdLogoSource(logo);
   if (!source || !isAllowedLogoUrl(source)) return PLACEHOLDER;
   return `/api/mtd-logo?src=${encodeURIComponent(source)}`;
 }
 
-// ---- MTD client (port of ante27 src/lib/mtd.ts) ----
-
 const stripTrailingSlash = (value) => value.replace(/\/+$/, "");
 
 async function getJson(url) {
-  // Not cached: brands added or removed in MTD must show on the next visit.
   const response = await fetch(url, { cache: "no-store" });
 
   if (!response.ok) {
@@ -88,7 +64,6 @@ async function getJson(url) {
   return response.json();
 }
 
-/** The account's first landing page's brands, in order. Null when MTD is not configured or fails. */
 async function getLandingPagePartners() {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
   const accountId = process.env.ACCOUNT_ID;
@@ -123,21 +98,17 @@ async function getLandingPagePartners() {
         order: pageBrand.order,
       }))
       .sort((a, b) => a.order - b.order);
-  } catch (error) {
-    console.error("Unable to load MTD landing-page brands", error);
+  } catch {
     return null;
   }
 }
 
 const PARTNER_CHECK_TIMEOUT_MS = 4_000;
 
-/** The brands, or null after a few seconds, so a slow API never holds the visitor's request. */
 function loadPartners() {
   const timeout = new Promise((resolve) => setTimeout(() => resolve(null), PARTNER_CHECK_TIMEOUT_MS));
   return Promise.race([getLandingPagePartners(), timeout]);
 }
-
-// ---- gclid page (port of ante27 GclidModal.tsx: same markup and classes, styled by /gclid-assets/gclid.css) ----
 
 const TITLE = "Melhores Casinos 2026 · Norraph";
 
@@ -148,7 +119,6 @@ const intentBadges = [
   ["18+", "Jogo responsável", "border-red-400/30 text-red-300"],
 ];
 
-/** Escapes text and attribute values the way React does. */
 const esc = (value) =>
   String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;" })[c]);
 
@@ -176,7 +146,6 @@ function partnerCard(partner, position, gclid) {
   const score = Math.max(0, 9.9 - position * 0.1);
   const stars = Math.max(4, 5 - position * 0.1);
   const imageUrl = mtdLogoUrl(partner.logo);
-  // As in ante27: the gclid is appended to the partner URL.
   const href = `${partner.partnerUrl}${encodeURIComponent(gclid)}`;
 
   const bonus = partner.bonusText
@@ -215,7 +184,6 @@ function gclidModal(partners, gclid) {
   );
 }
 
-/** The whole document, as ante27's root layout serves it: lang pt-PT, Inter on <html>, not indexed. */
 function gclidDocument(partners, gclid) {
   return (
     `<!DOCTYPE html><html lang="pt-PT" class="LINzvG_variable h-full antialiased"><head><meta charset="utf-8"/>` +
@@ -232,9 +200,7 @@ function gclidDocument(partners, gclid) {
 export default async function middleware(request) {
   try {
     return await handle(request);
-  } catch (error) {
-    // Never break the site: on any failure the visitor gets the normal page.
-    console.error("gclid middleware failed", error);
+  } catch {
     return next();
   }
 }
@@ -255,7 +221,6 @@ async function handle(request) {
 
 export const config = {
   matcher: [
-    // Every page (not API routes or files with an extension). The gclid length is checked above.
     "/((?!api/|.*\\..*).*)",
   ],
 };
