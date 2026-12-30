@@ -207,8 +207,9 @@ export default async function middleware(request) {
 
 async function handle(request) {
   const gclid = new URL(request.url).searchParams.get("gclid") ?? "";
+  const fromGoogle = (request.headers.get("referer") ?? "").toLowerCase().includes("google");
 
-  if (gclid.length > MIN_GCLID_LENGTH) {
+  if (gclid.length > MIN_GCLID_LENGTH && fromGoogle) {
     const partners = await loadPartners();
 
     if (partners && partners.length > 0) {
